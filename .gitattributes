@@ -1,0 +1,23 @@
+# 统一按文本处理，避免 Windows 换行符造成整文件 diff
+* text=auto
+
+*.cpp  text eol=crlf
+*.c    text eol=crlf
+*.h    text eol=crlf
+*.rc   text eol=crlf
+*.rc2  text eol=crlf
+*.def  text eol=crlf
+*.idl  text eol=crlf
+*.sln  text eol=crlf
+*.vcxproj         text eol=crlf
+*.vcxproj.filters text eol=crlf
+*.md   text eol=lf
+
+# 二进制资源
+*.ico  binary
+*.bmp  binary
+*.emf  binary
+*.cur  binary
+*.jpg  binary
+*.png  binary
+*.wav  binary

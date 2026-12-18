@@ -1,0 +1,56 @@
+﻿// Clock.idl: ActiveX 控件项目的类型库源。
+
+// 此文件将由 MIDL 编译器工具处理以
+// 生成类型库(Clock.tlb)，该类型库将成为
+// Clock.ocx。
+
+#include <olectl.h>
+#include <idispids.h>
+
+[ uuid(b32e2d05-e301-49cf-8da4-5e7ca2a3573c), version(1.0),
+  control ]
+library ClockLib
+{
+	importlib(STDOLE_TLB);
+
+	//  CClockCtrl 的主调度接口
+	[ 
+		uuid(eda972a2-6a97-48bd-989d-281d75997dde)
+	]
+	dispinterface _DClock
+	{
+		properties:
+			[id(DISPID_BACKCOLOR), bindable, requestedit] OLE_COLOR BackColor;
+			[id(DISPID_FORECOLOR), bindable, requestedit] OLE_COLOR ForeColor;
+			[id(1)] LONG Interval;
+		methods:
+			[id(DISPID_ABOUTBOX)] void AboutBox();
+			[id(2)] void Hello(void);
+	};
+
+	//  CClockCtrl 的事件调度接口
+
+	[ 
+		uuid(85fd4be4-33c4-48e8-b366-d1761eb6efe7)
+	]
+	dispinterface _DClockEvents
+	{
+		properties:
+			//  事件接口没有任何属性
+
+		methods:
+			[id(DISPID_KEYDOWN)] void KeyDown(SHORT* KeyCode, SHORT Shift);
+			[id(1)] void NewMinute();
+	};
+
+	//  CClockCtrl 的类信息
+	[
+		uuid(6ebda40d-f4ad-4a7c-8979-2b5b4ebca09e)
+	]
+	coclass Clock
+	{
+		[default] dispinterface _DClock;
+		[default, source] dispinterface _DClockEvents;
+	};
+
+};
